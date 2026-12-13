@@ -321,6 +321,33 @@ dialog::backdrop { background: rgba(0,0,0,.77); }
 @media(max-width:760px){.theme-switch{width:32px;height:32px}.theme-switch svg{width:16px;height:16px}}
 @media(max-width:375px){.mastnav{gap:5px}.brand svg{width:26px;height:26px}.index-link{gap:4px}.theme-switch{width:28px;height:28px}}
 
+/* Work, library and credentials */
+.work-tools {display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+.work-tools .reader-sub {margin:0;}
+.browse-files {color:var(--accent); font-size:12px; text-decoration:underline; text-underline-offset:4px;}
+.file-collection {border-top:1px solid var(--line);}
+.collection-heading {padding:16px 3px; cursor:pointer; font-size:13px; line-height:1.4;}
+.collection-heading::marker {color:var(--accent);}
+.collection-count {float:right; color:var(--muted); font-size:11px; margin-left:10px;}
+.collection-heading:focus-visible {outline:2px solid var(--accent); outline-offset:-2px;}
+.file-collection .asset-grid {margin:0 0 16px;}
+.credential-list {list-style:none; padding:0; margin:0;}
+.credential {display:grid; grid-template-columns:minmax(98px,31%) minmax(0,1fr); align-items:center; gap:clamp(15px,3vw,28px); padding:21px 0; border-top:1px solid var(--line);}
+.credential-image {display:block; width:100%; max-height:155px; object-fit:contain;}
+.credential-info {text-transform:none; letter-spacing:normal;}
+.credential-issuer {font-size:11px; color:var(--accent); text-transform:uppercase; letter-spacing:.035em;}
+.credential-info h3 {font-size:clamp(16px,2vw,20px); font-weight:500; line-height:1.25; margin:5px 0;}
+.credential-date {color:var(--muted); font-size:11px;}
+.credential-caption {margin:10px 0 9px; font-size:13px; line-height:1.5;}
+.credential-info a {display:inline-block; padding:5px 0; font-size:12px;}
+.original-film {max-height:62vh; object-fit:contain;}
+@media(max-width:440px){
+ .mastnav{gap:clamp(7px,2.2vw,10px);font-size:10px;}
+ .index-link .counter{display:none;}
+ .mastnav .index-link,.mastnav .nav-link{min-height:36px;}
+ .credential{grid-template-columns:minmax(68px,26%) minmax(0,1fr); align-items:start; gap:12px; padding:16px 0;}
+}
+
   </style>
 </head>
 <body>
@@ -335,11 +362,11 @@ dialog::backdrop { background: rgba(0,0,0,.77); }
         <div><div class="brand-name">JAMES</div><div class="brand-sub">Personal portfolio</div></div>
       </div>
       <nav class="mastnav" aria-label="Portfolio navigation">
-        <button class="nav-link" id="files-button" type="button">Files</button>
-        <button class="nav-link" id="bio-button" type="button">Background</button>
         <button class="index-link" id="index-button" type="button">
-          Work index <span class="counter" id="work-count" aria-label="portfolio entries"></span>
+          Work <span class="counter" id="work-count" aria-hidden="true"></span>
         </button>
+        <button class="nav-link" id="cert-button" type="button">Certifications</button>
+        <button class="nav-link" id="bio-button" type="button">About</button>
         <button class="theme-switch" id="theme-switch" type="button" aria-label="Dark mode" aria-pressed="true" title="Switch to light mode">
           <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
           <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.8 8.8 0 0 1 9.7 3.5a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
@@ -453,13 +480,32 @@ window.PROFILE = {
     { id: "family-business", label: "Family business operations" },
     { id: "groovey", label: "President, Groovey Dance Club" }
   ],
-  topics: ["All", "Business", "Research", "Supply chain", "Marketing", "Finance", "Leadership", "Events", "Design", "Photography"],
+  topics: ["All", "Business", "Events", "Creative"],
+  topicTags: {
+    Business: ["Business", "Research", "Finance", "Supply chain", "Marketing"],
+    Events: ["Events"],
+    Creative: ["Film", "Design", "Photography"]
+  },
+  certifications: [
+    {title: "Inbound Sales Certified", issuer: "HubSpot Academy", date: "13 Dec 2026 – 11 Jan 2029",
+     caption: "Identifying potential buyers, connecting with them, exploring their needs and advising them on next steps.",
+     url: "additions/inbound-sales.png", image: "additions/inbound-sales.png"},
+    {title: "Sales Enablement Certified", issuer: "HubSpot Academy", date: "12 Dec 2026 – 10 Jan 2029",
+     caption: "Sales and marketing alignment, sales enablement strategy and technology evaluation.",
+     url: "additions/sales-enablement.png", image: "additions/sales-enablement.png"},
+    {title: "MYOB Business", issuer: "MYOB", date: "19 Mar 2026",
+     caption: "Completed MYOB Business Training for Tertiary Students.",
+     url: "additions/myob.pdf", image: "additions/myob.jpg"},
+    {title: "Certificate of Appreciation", issuer: "Swinburne Dance Club", date: "28 Jun 2026",
+     caption: "Recognised for dedication, creativity and energy as a member of Groovey.",
+     url: "additions/swinburne-dance-club.pdf", image: "additions/swinburne-dance-club.jpg"}
+  ],
   selected: [
-    { id: "lonly-nights", note: "Original film" },
+    { id: "flow-of-the-ogs", note: "Dance" },
+    { id: "lonly-nights", note: "Film" },
     { id: "between-two-worlds", note: "International\nmanagement" },
     { id: "watch-out", note: "Event management\n& sales" },
-    { id: "sunshield", note: "Global\nsupply chains" },
-    { id: "conception-day", note: "Performance\nleadership" }
+    { id: "sunshield", note: "Global\nsupply chains" }
   ]
 };
 
@@ -738,12 +784,13 @@ window.PORTFOLIO = {
     },
     {
       "id": "flow-of-the-ogs",
-      "title": "Flow of The OGs",
+      "title": "Flow of the OGs",
       "category": "Creative and performance work",
-      "format": "Performance project",
-      "description": "Part of my dance and creative project portfolio.",
+      "format": "Performance film",
+      "description": "A dance performance from my creative portfolio.",
       "tags": [
-        "Events"
+        "Events",
+        "Film"
       ],
       "links": [
         {
@@ -754,7 +801,9 @@ window.PORTFOLIO = {
           "label": "Performance video 2",
           "url": "https://www.facebook.com/share/v/1FEQTUb9mK/"
         }
-      ]
+      ],
+      "cover": "additions/flow-of-the-ogs.jpg",
+      "coverAlt": "A still from Flow of the OGs."
     },
     {
       "id": "photography",
@@ -784,12 +833,12 @@ window.PORTFOLIO = {
     },
     {
       "id": "lonly-nights",
-      "title": "Lonly Nights – Gentle Light",
+      "title": "Lonely Nights, Gentle Lights",
       "category": "Creative work",
-      "format": "Video project",
+      "format": "Short film",
       "description": "An original video project from my creative portfolio.",
       "tags": [
-        "Design"
+        "Film"
       ],
       "links": [],
       "cover": "previews/gentle-light-cover.jpg",
@@ -855,16 +904,6 @@ window.ORIGINALS = [
     "url": "originals/001/SCM20003_Group%20ASM.pdf"
   },
   {
-    "key": "004",
-    "group": "SunShield FieldPro 50+",
-    "kind": "image",
-    "title": "Assessment result",
-    "filename": "SCM20003 score (1).webp",
-    "size": 79882,
-    "url": "originals/004/SCM20003%20score%20%281%29.webp",
-    "preview": "previews/004.webp"
-  },
-  {
     "key": "007",
     "group": "SunShield FieldPro 50+",
     "kind": "pdf",
@@ -890,15 +929,6 @@ window.ORIGINALS = [
     "filename": "INB20012_LePhiLucTang_Final ASM.pdf",
     "size": 15118954,
     "url": "originals/012/INB20012_LePhiLucTang_Final%20ASM.pdf"
-  },
-  {
-    "key": "013",
-    "group": "Apple in Vietnam",
-    "kind": "pdf",
-    "title": "Journal · second copy",
-    "filename": "INB20012_LePhiLucTang_Final ASM(1).pdf",
-    "size": 15118738,
-    "url": "originals/013/INB20012_LePhiLucTang_Final%20ASM%281%29.pdf"
   },
   {
     "key": "014",
@@ -1092,12 +1122,13 @@ window.ORIGINALS = [
   },
   {
     "key": "042",
-    "group": "Lonly Nights – Gentle Light",
+    "group": "Lonely Nights, Gentle Lights",
     "kind": "video",
-    "title": "Full film",
+    "title": "Original film",
     "filename": "Lonly Nights - Gentle Light project.mp4",
     "size": 303564709,
-    "url": "originals/042/Lonly%20Nights%20-%20Gentle%20Light%20project.mp4"
+    "url": "originals/042/Lonly%20Nights%20-%20Gentle%20Light%20project.mp4",
+    "poster": "previews/gentle-light-cover.jpg"
   },
   {
     "key": "044",
@@ -1500,22 +1531,15 @@ window.ORIGINALS = [
     "preview": "previews/087.webp"
   },
   {
-    "key": "088",
-    "group": "Portfolio documents",
-    "kind": "pdf",
-    "title": "Portfolio",
-    "filename": "portfolio.pdf",
-    "size": 5878183,
-    "url": "originals/088/portfolio.pdf"
-  },
-  {
-    "key": "089",
-    "group": "Portfolio documents",
-    "kind": "pdf",
-    "title": "Curriculum vitae",
-    "filename": "Busines Development & Market Research_CV.pdf",
-    "size": 750911,
-    "url": "originals/089/Busines%20Development%20%26%20Market%20Research_CV.pdf"
+    "key": "flow-film",
+    "group": "Flow of the OGs",
+    "kind": "video",
+    "title": "Performance film",
+    "filename": "Flow of the OGs project.mp4",
+    "size": 539362350,
+    "url": "https://github.com/lephiluctang05/portfolio/releases/download/portfolio-media-2026-12/flow-of-the-ogs.mp4",
+    "playback": "additions/flow-of-the-ogs-web.mp4",
+    "poster": "additions/flow-of-the-ogs.jpg"
   }
 ];
 
@@ -1540,7 +1564,6 @@ window.ORIGINALS = [
   let archivePosition = 0;
   let archiveFocusId = "";
   let opener = null;
-  const failedVideos = new Set();
 
   function el(tag, className, value) {
     const result = document.createElement(tag);
@@ -1585,51 +1608,18 @@ window.ORIGINALS = [
     }));
   }
   function matching(topic) {
-    return topic === "All" ? entries : entries.filter(entry => entry.tags.includes(topic));
+    return topic === "All" ? entries : entries.filter(entry => entry.tags.some(tag => profile.topicTags[topic].includes(tag)));
   }
 
-  function playVideo(video) {
-    if (motionPaused || reader.open || document.hidden || smallScreen.matches) {
-      video.pause();
-      return;
-    }
-    const attempt = video.play();
-    // Autoplay policies and disconnected cards can legitimately interrupt playback.
-    if (attempt) attempt.catch(() => {});
-  }
   function createCard(entry) {
     const card = button("card", "", () => openDetail(entry.id, false));
     card.setAttribute("aria-label", "Open " + entry.title);
     const selection = featured.get(entry.id);
-    if (entry.cover || selection) {
+    if (entry.cover) {
       const media = el("span", "thumb");
-      if (selection?.video && !entry.cover) {
-        const poster = el("img"); poster.alt = ""; poster.src = "previews/gentle-light-cover.jpg"; media.append(poster);
-      }
-      if (entry.cover) {
-        const cover = projectImage(entry, "");
-        cover.alt = "";
-        media.append(cover);
-      }
-      if (selection?.video && !motionPaused && !smallScreen.matches && !failedVideos.has(selection.video)) {
-        const video = el("video");
-        video.autoplay = !motionPaused;
-        video.muted = true;
-        video.defaultMuted = true;
-        video.loop = true;
-        video.playsInline = true;
-        video.setAttribute("muted", "");
-        video.preload = "metadata";
-        video.poster = "previews/gentle-light-cover.jpg";
-        video.setAttribute("aria-hidden", "true");
-        video.addEventListener("playing", () => video.classList.add("ready"));
-        video.addEventListener("error", () => {
-          failedVideos.add(selection.video);
-          video.remove();
-        }, { once: true });
-        video.src = selection.video;
-        media.append(video);
-      }
+      const cover = projectImage(entry, "");
+      cover.alt = "";
+      media.append(cover);
       const mark = el("span", "thumb-marker", "↗");
       mark.setAttribute("aria-hidden", "true");
       media.append(mark);
@@ -1649,11 +1639,9 @@ window.ORIGINALS = [
     get("rail-title").textContent = activeTopic === "All" ? "Selected work" : activeTopic;
     get("rail-count").textContent = String(selected.length).padStart(2, "0");
     const host = get("selected-list");
-    host.querySelectorAll("video").forEach(video => video.pause());
     const all = button("index-more", "View full work index (" + entries.length + ")", () => openIndex("All"));
     host.replaceChildren(...selected.map(createCard), all);
     host.scrollTop = 0;
-    host.querySelectorAll("video").forEach(playVideo);
   }
   function selectTopic(topic) {
     activeTopic = topic;
@@ -1669,7 +1657,6 @@ window.ORIGINALS = [
     window.dispatchEvent(new CustomEvent("portfolio-motion", { detail: { paused } }));
     get("pause-button").setAttribute("aria-pressed", String(motionPaused));
     get("pause-label").textContent = motionPaused ? "Resume motion" : "Pause motion";
-    document.querySelectorAll(".card video").forEach(playVideo);
   }
   function showDialog(label, backVisible) {
     get("reader-type").textContent = label;
@@ -1695,9 +1682,9 @@ window.ORIGINALS = [
     const h2 = heading(entry.title);
     const subtitle = el("span", "reader-sub", entry.category + " / " + entry.format);
     const content = [h2, subtitle];
-    if (entry.cover) content.push(projectImage(entry, "detail-cover"));
-    content.push(el("p", "detail-copy", entry.description));
     const files = window.ORIGINALS.filter(file => file.group === entry.title);
+    if (entry.cover && !files.some(file => file.kind === "video")) content.push(projectImage(entry, "detail-cover"));
+    content.push(el("p", "detail-copy", entry.description));
     if (files.length) content.push(assetList(files));
     if (entry.links?.some(link => !link.download)) {
       const links = el("div", "detail-links");
@@ -1738,11 +1725,19 @@ window.ORIGINALS = [
       li.append(row);
       list.append(li);
     });
-    readerBody.replaceChildren(h2, count, tags, list);
+    const bar = el("div", "work-tools");
+    const filesButton = button("browse-files", "Browse files →", () => {
+      archivePosition = readerBody.scrollTop;
+      archiveFocusId = "files";
+      openFiles();
+    });
+    bar.append(count, filesButton);
+    readerBody.replaceChildren(h2, bar, tags, list);
     showDialog("[Archive]", false);
     if (restore) {
       readerBody.scrollTop = archivePosition;
-      Array.from(list.querySelectorAll("button")).find(row => row.dataset.id === archiveFocusId)?.focus({ preventScroll: true });
+      const target = archiveFocusId === "files" ? filesButton : Array.from(list.querySelectorAll("button")).find(row => row.dataset.id === archiveFocusId);
+      target?.focus({ preventScroll: true });
     } else if (keepChipFocus) {
       tags.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
     } else {
@@ -1764,8 +1759,8 @@ window.ORIGINALS = [
       if (file.kind === "video") {
         const film = el("video","original-film");
         film.controls = true; film.playsInline = true;
-        film.preload = "none"; film.poster = "previews/gentle-light-cover.jpg";
-        film.src = "previews/gentle-light-full.mp4";
+        film.preload = "none"; film.poster = file.poster;
+        film.src = file.playback || file.url;
         film.setAttribute("aria-label", file.title);
         tile.append(film);
       }
@@ -1773,18 +1768,18 @@ window.ORIGINALS = [
       const size = file.size < 1048576 ? Math.round(file.size / 1024) + " KB" : (file.size / 1048576).toFixed(1) + " MB";
       tile.append(el("p","file-kind",kind+" · "+size),el("h3","file-title",file.title));
       const links = el("div","file-actions");
-      const view = externalLink(file.remote && file.kind==="video" ? "Watch full film" : "Open original", href);
+      const view = externalLink("Open original", href);
       view.target = "_blank"; view.rel = "noopener noreferrer";
-      if(file.kind!=="archive") links.append(view);
-      if (!file.remote) links.append(externalLink("Download", file.url, file.filename));
+      if(file.kind!=="archive" && file.kind !== "video") links.append(view);
+      if (!file.remote) links.append(externalLink(file.kind === "video" ? "Download original" : "Download", file.url, file.filename));
       else if(file.kind==="archive") links.append(externalLink("Open archive",href));
       tile.append(links); grid.append(tile);
     }
     return grid;
   }
   function openFiles(kind = "All", keep = false) {
-    cameFromArchive = false;
-    const kinds = { All:"All", Images:"image", Documents:"pdf", Video:"video", Archives:"archive", Website:"site" };
+    cameFromArchive = true;
+    const kinds = { All:"All", Films:"video", Documents:"pdf", Images:"image" };
     const files = window.ORIGINALS.filter(f => kind === "All" || f.kind === kinds[kind]);
     const nav = el("div","tags");
     for (const label of Object.keys(kinds)) {
@@ -1793,13 +1788,43 @@ window.ORIGINALS = [
     }
     const parts=[heading("Original files"),el("p","reader-sub", files.length+" files"),nav];
     const groups = [...new Set(files.map(f=>f.group))];
-    groups.sort((a,b)=>a==="Portfolio documents"?-1:b==="Portfolio documents"?1:a.localeCompare(b));
+    groups.sort((a,b)=>a.localeCompare(b));
     for (const group of groups) {
-      parts.push(el("h3","asset-group",group),assetList(files.filter(f=>f.group===group)));
+      const items = files.filter(f=>f.group===group);
+      const section = el("details", "file-collection");
+      const summary = el("summary", "collection-heading", group);
+      summary.append(el("span", "collection-count", String(items.length)));
+      section.append(summary, assetList(items));
+      section.open = kind === "Films";
+      parts.push(section);
     }
     readerBody.replaceChildren(...parts);
-    showDialog("[Library]",false);
+    showDialog("[Library]",true);
     if(keep) nav.querySelector('[aria-pressed="true"]').focus(); else focusHeading();
+  }
+
+  function openCertifications() {
+    cameFromArchive = false;
+    const list = el("ul", "credential-list");
+    for (const cert of profile.certifications) {
+      const card = el("li", "credential");
+      const image = el("img", "credential-image");
+      image.src = cert.image;
+      image.alt = "";
+      image.loading = "lazy";
+      const body = el("div", "credential-info");
+      const link = externalLink("View certificate ↗", cert.url);
+      link.setAttribute("aria-label", "View certificate: " + cert.title + " from " + cert.issuer);
+      link.target = "_blank";
+      link.rel = "noopener";
+      body.append(el("p", "credential-issuer", cert.issuer), el("h3", "", cert.title),
+        el("p", "credential-date", cert.date), el("p", "credential-caption", cert.caption), link);
+      card.append(image, body);
+      list.append(card);
+    }
+    readerBody.replaceChildren(heading("Certifications"), list);
+    showDialog("[Credentials]", false);
+    focusHeading();
   }
 
   function openBio(tab = "Story", keepTabFocus = false) {
@@ -1898,7 +1923,7 @@ window.ORIGINALS = [
   get("work-count").textContent = String(entries.length).padStart(2, "0");
   get("index-button").setAttribute("aria-label", "Open work index, " + entries.length + " entries");
   get("index-button").addEventListener("click", () => openIndex("All"));
-  get("files-button").addEventListener("click", () => openFiles());
+  get("cert-button").addEventListener("click", openCertifications);
   get("bio-button").addEventListener("click", () => openBio());
   get("reader-back").addEventListener("click", () => {
     if (cameFromArchive) openIndex(archiveTopic, true);
