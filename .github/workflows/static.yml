@@ -21,7 +21,10 @@ jobs:
           curl --fail --location --retry 3 --output media.tar https://github.com/lephiluctang05/portfolio/releases/download/portfolio-media-v1/portfolio-media.tar
           echo '7eface27b798381a273c605364c669406a8f2a5f4bdf15b1a3855ba7a8958658  media.tar' | sha256sum --check
           mkdir public
-          tar -xf media.tar -C public
+          tar --exclude='originals/088/*' --exclude='originals/089/*' -xf media.tar -C public
+          curl --fail --location --retry 3 --output additions.tar https://github.com/lephiluctang05/portfolio/releases/download/portfolio-media-2026-12/additions.tar
+          echo '0d8dfb33dc40c64060041a011abef65dc58561aef91ccd4c2e9ffe0f86b4aa0d  additions.tar' | sha256sum --check
+          tar -xf additions.tar -C public
           cp index.html public/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
