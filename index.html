@@ -14,7 +14,7 @@
     } catch {}
   </script>
   <title>Lê Phi Lực Tăng — Portfolio</title>
-  <meta name="description" content="Lê Phi Lực Tăng’s portfolio of international business research, family business operations and live event leadership at Swinburne.">
+  <meta name="description" content="Business development portfolio of Lê Phi Lực Tăng. Ticket sales, sponsorship conversion, procurement savings and consumer research.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='black'/%3E%3Ccircle cx='20' cy='20' r='18' fill='none' stroke='white'/%3E%3Cpath fill='%23aa88ff' d='m20 5 2.2 11 7.3-5.5-5.6 7.3L35 20l-11.1 2.2 5.6 7.3-7.3-5.5L20 35l-2.2-11-7.3 5.5 5.6-7.3L5 20l11.1-2.2-5.6-7.3 7.3 5.5z'/%3E%3C/svg%3E">
   <style>
 :root {
@@ -348,6 +348,28 @@ dialog::backdrop { background: rgba(0,0,0,.77); }
  .credential{grid-template-columns:minmax(68px,26%) minmax(0,1fr); align-items:start; gap:12px; padding:16px 0;}
 }
 
+.impact-row, .cost-breakdown {display:grid; grid-template-columns:1fr auto; align-items:baseline; width:100%; gap:5px 6px; text-align:left; font-size:11px}
+.impact-row {padding:5px 0 8px; text-transform:uppercase}
+.impact-row strong,.cost-breakdown strong {font-size:14px; font-weight:500}
+.impact-row small,.impact-track,.cost-bars {grid-column:1/-1}
+.impact-row small {font-size:10px; color:var(--muted)}
+.impact-track,.cost-bars {display:block; height:5px; background:var(--line)}
+.impact-track:before,.cost-bars:before {content:""; display:block; height:100%; width:var(--width); background:var(--accent)}
+.impact-row:hover strong,.impact-row:hover small {color:var(--accent)}
+.commercial {margin:20px 0; padding:20px; background:color-mix(in srgb,var(--accent) 9%,transparent); color:var(--text); text-align:left}
+.commercial figcaption {font-size:11px; text-transform:uppercase; letter-spacing:.04em}
+.commercial>strong {display:block; color:var(--accent); font-weight:500; font-size:clamp(24px,3vw,35px); margin:10px 0; letter-spacing:-.05em}
+.commercial p {font-size:12px; line-height:1.5; text-transform:none}
+.card .commercial {margin:0;padding:16px}
+.conversion-dots {display:grid;grid-template-columns:repeat(20,1fr); gap:5px; margin-bottom:10px}
+.conversion-dots i {background:color-mix(in srgb,var(--text) 23%,transparent);height:18px}
+.conversion-dots .won {background:var(--accent)}
+.cost-breakdown {border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.cost-bars {display:grid; grid-template-columns:1fr 1fr;gap:14px;background:none;height:8px}.cost-bars:before,.cost-bars:after{content:"";background:var(--accent);width:100%}.cost-bars:after{width:60%;justify-self:end}
+.cost-breakdown span:last-of-type {text-align:right}
+.about-block + .about-block {margin-top:clamp(13px,2.4vh,24px)}
+@media(max-width:760px){.about-block + .about-block{margin-top:13px}.impact-row {padding:4px 0;gap:3px}.commercial{padding:14px}.conversion-dots{gap:3px}}
+
   </style>
 </head>
 <body>
@@ -434,8 +456,8 @@ dialog::backdrop { background: rgba(0,0,0,.77); }
           <p id="profile-intro"></p>
         </div>
         <div class="about-block">
-          <h2>[Focus]</h2>
-          <p id="profile-focus"></p>
+          <h2>[Business impact · VND]</h2>
+          <div id="impact-chart"></div>
         </div>
         <div class="about-block">
           <h2>[Experience]</h2>
@@ -472,12 +494,11 @@ dialog::backdrop { background: rgba(0,0,0,.77); }
 window.PROFILE = {
   name: "Lê Phi Lực Tăng",
   nameLines: ["Lê Phi", "Lực Tăng"],
-  intro: "I study International Business at Swinburne. My work brings together family business operations, market research and the people behind live events.",
-  focus: "I’m looking for internships in business development, market research and L&OD.",
+  intro: "Final-year International Business student at Swinburne in Ho Chi Minh City. Seeking a business development internship.",
   email: "lephiluattan2205@gmail.com",
-  linkedIn: "https://www.linkedin.com/in/phi-luc-tang-le-64a376313/",
+  linkedIn: "https://www.linkedin.com/in/phi-luc-tang-le/",
   experience: [
-    { id: "family-business", label: "Family business operations" },
+    { id: "family-business", label: "Supplier sourcing · Phi Cơ" },
     { id: "groovey", label: "President, Groovey Dance Club" }
   ],
   topics: ["All", "Business", "Events", "Creative"],
@@ -498,11 +519,13 @@ window.PROFILE = {
      url: "additions/myob.pdf", image: "additions/myob.jpg"}
   ],
   selected: [
+    { id: "watch-out", note: "Event sales" },
+    { id: "family-business", note: "Procurement" },
+    { id: "hayday", note: "Consumer research" },
+    { id: "dat-bike", note: "Market research" },
+    { id: "sunshield", note: "Supply chain" },
     { id: "flow-of-the-ogs", note: "Dance" },
-    { id: "lonly-nights", note: "Film" },
-    { id: "between-two-worlds", note: "International\nmanagement" },
-    { id: "watch-out", note: "Event management\n& sales" },
-    { id: "sunshield", note: "Global\nsupply chains" }
+    { id: "lonly-nights", note: "Film" }
   ]
 };
 
@@ -534,7 +557,7 @@ window.PORTFOLIO = {
       "title": "Watch Out",
       "category": "Event management and sales",
       "format": "2024–2026",
-      "description": "In 2024, I supported ticket sales, décor and staffing for Whispers From the Empty Mall. In 2025, I led ticketing and event delivery for Nơi Tứ Linh Thể Còn Lưu Dấu, coordinating finance, design and sponsor outreach. For Screen & Scream in 2026, I managed planning, team assignments, content approvals and university sponsorship outreach. Our organising teams sold out both the 2025 and 2026 editions.",
+      "description": "Across three editions, I helped the team generate nearly VND 22 million in ticket sales through direct outreach, early-bird offers and group bundles. We sold out in 2025 (100+ tickets) and 2026 (70 tickets). In 2025, I pitched 20 potential sponsors, negotiated terms and planned deliverables for five partnerships. Sponsorship helped us cut event costs by over VND 5 million that year. In 2026, I led event delivery and helped reduce costs by over VND 3 million.",
       "tags": [
         "Events",
         "Leadership",
@@ -566,7 +589,7 @@ window.PORTFOLIO = {
       "title": "SunShield FieldPro 50+",
       "category": "Global supply chains",
       "format": "Group design report",
-      "description": "Our team designed a proposed supply route from Vietnam through Cát Lái to Melbourne and Truganina. We set out how to select suppliers, release stock after quality checks and track delivery reliability.",
+      "description": "As team lead, I developed the sourcing plan, distribution network and performance measures for a proposed Vietnam–Australia supply chain. These sections earned a High Distinction. Our design linked Cát Lái with Melbourne and Truganina and included quality checks before stock release.",
       "tags": [
         "Supply chain",
         "Business",
@@ -581,7 +604,7 @@ window.PORTFOLIO = {
       "title": "Conception Day",
       "category": "Performance leadership and finance",
       "format": "2025 and 2026",
-      "description": "I helped coordinate over 100 members and collaborators and resolve issues during delivery. I received the Best Contribution award in both years.",
+      "description": "I led a month of rehearsals for each edition, coordinating 80+ participants across three groups in 2025 and 60+ across two in 2026. I received the Best Contribution award both years.",
       "tags": [
         "Events",
         "Leadership",
@@ -624,10 +647,10 @@ window.PORTFOLIO = {
     },
     {
       "id": "family-business",
-      "title": "Family business",
+      "title": "Phi Cơ · Wholesale & retail",
       "category": "Business operations support",
       "format": "2024–present",
-      "description": "I source products, follow market conditions and help make purchasing and inventory decisions. I also maintain transaction records and support tax-related administration.",
+      "description": "For Tết 2026, I compared local and online prices, found lower-cost suppliers and used promotions to help our family business save over VND 10 million on purchases. I work with more than 30 suppliers across 10 product categories, negotiate bulk terms and reconcile sales and invoices in Excel.",
       "tags": [
         "Business",
         "Supply chain",
@@ -640,7 +663,7 @@ window.PORTFOLIO = {
       "title": "Groovey Dance Club",
       "category": "President",
       "format": "August 2025–present",
-      "description": "I plan activities, assign responsibilities and train members across teams. Conception Day was my first major test as president. A rehearsal plan only worked if people knew their part and felt able to flag problems.",
+      "description": "I lead 25 members across dance, media and events. I plan training, review proposals and set rehearsal standards. Our work includes six events, two workshops, seven performances and one major dance project.",
       "tags": [
         "Leadership",
         "Events"
@@ -857,13 +880,13 @@ window.PORTFOLIO = {
     },
     {
       "title": "What comes next",
-      "description": "I’m looking for internships in business development, market research, and learning and organisational development (L&OD). Longer term, I want to work across markets in Vietnamese and multinational companies. My wider interests include project management, people management, entrepreneurship and creative media."
+      "description": "I’m looking for a business development internship in Ho Chi Minh City where I can research prospects, prepare proposals and follow up with potential partners."
     }
   ],
   "skills": [
     {
       "title": "Commercial work",
-      "description": "Supplier sourcing, purchasing support, market analysis, ticket sales, negotiation and sponsorship outreach."
+      "description": "Lead generation, partnership proposals, sponsor negotiations, supplier sourcing, market research and ticket sales."
     },
     {
       "title": "People and projects",
@@ -875,15 +898,15 @@ window.PORTFOLIO = {
     },
     {
       "title": "Tools",
-      "description": "Microsoft Excel, Word and PowerPoint. Canva, CapCut, Adobe Lightroom, Audition and Premiere."
+      "description": "Excel, PowerPoint, Word, Google Forms, Canva, Premiere, Lightroom, Audition and CapCut."
     },
     {
       "title": "Languages",
-      "description": "Vietnamese · native. English · PTE 60 (2025)."
+      "description": "Vietnamese · native. English · fluent."
     },
     {
       "title": "Education and recognition",
-      "description": "International Business, Swinburne University of Technology · expected August 2027. Outstanding Board of Director 2025."
+      "description": "Bachelor of Business, International Business · Swinburne University of Technology, expected August 2027. Outstanding Leadership & Dedication through 2025. Best Contribution at Conception Day in 2025 and 2026."
     }
   ]
 };
@@ -1608,6 +1631,26 @@ window.ORIGINALS = [
     return topic === "All" ? entries : entries.filter(entry => entry.tags.some(tag => profile.topicTags[topic].includes(tag)));
   }
 
+  function commercialFigure(id) {
+    const figure = el("figure", "commercial");
+    if (id === "watch-out") {
+      figure.append(el("figcaption", "", "Sponsor conversion · 2025"));
+      const dots = el("div", "conversion-dots");
+      dots.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 20; i++) dots.append(el("i", i < 5 ? "won" : ""));
+      figure.append(el("strong", "", "25%"), dots, el("p", "", "5 partnerships from 20 pitches"));
+      const savings = el("div", "cost-breakdown");
+      savings.append(el("span", "", "Event cost savings · VND"), el("strong", "", "Over 8M"));
+      const split = el("div", "cost-bars");
+      split.setAttribute("aria-hidden", "true");
+      savings.append(el("span", "", "2025 · Over 5M"), el("span", "", "2026 · Over 3M"), split);
+      figure.append(savings);
+    } else {
+      figure.append(el("figcaption", "", "Procurement savings · Tết 2026"), el("strong", "", "Over VND 10M"),
+        el("p", "", "30+ suppliers across 10 product categories"));
+    }
+    return figure;
+  }
   function createCard(entry) {
     const card = button("card", "", () => openDetail(entry.id, false));
     card.setAttribute("aria-label", "Open " + entry.title);
@@ -1622,6 +1665,7 @@ window.ORIGINALS = [
       media.append(mark);
       card.append(media);
     }
+    if (entry.id === "family-business") card.append(commercialFigure(entry.id));
     const meta = el("span", "meta");
     const title = el("span", "card-title", entry.title);
     title.append(el("span", "card-format", entry.format));
@@ -1679,9 +1723,11 @@ window.ORIGINALS = [
     const h2 = heading(entry.title);
     const subtitle = el("span", "reader-sub", entry.category + " / " + entry.format);
     const content = [h2, subtitle];
+    if (id === "watch-out" || id === "family-business") content.push(commercialFigure(id));
     const files = window.ORIGINALS.filter(file => file.group === entry.title);
+    if (id === "watch-out") content.push(el("p", "detail-copy", entry.description));
     if (entry.cover && !files.some(file => file.kind === "video")) content.push(projectImage(entry, "detail-cover"));
-    content.push(el("p", "detail-copy", entry.description));
+    if (id !== "watch-out") content.push(el("p", "detail-copy", entry.description));
     if (files.length) content.push(assetList(files));
     if (entry.links?.some(link => !link.download)) {
       const links = el("div", "detail-links");
@@ -1910,7 +1956,18 @@ window.ORIGINALS = [
   name.setAttribute("aria-label", profile.name);
   name.replaceChildren(prefix, " ", signature);
   get("profile-intro").textContent = profile.intro;
-  get("profile-focus").textContent = profile.focus;
+  const results = [
+    ["watch-out", "Ticket revenue", "Nearly 22M", 22, "Watch Out · 2024–26"],
+    ["family-business", "Purchase savings", "Over 10M", 10, "Phi Cơ · Tết 2026"],
+    ["watch-out", "Event savings", "Over 8M", 8, "Watch Out · 2025–26"]
+  ];
+  for (const [id, label, amount, value, period] of results) {
+    const row = button("impact-row", "", () => openDetail(id, false));
+    const bar = el("span", "impact-track");
+    bar.style.setProperty("--width", value / 25 * 100 + "%");
+    row.append(el("span", "", label), el("strong", "", amount), bar, el("small", "", period + " ↗"));
+    get("impact-chart").append(row);
+  }
   profile.experience.forEach(item => {
     const li = el("li");
     li.append(button("", item.label, () => openDetail(item.id, false)));
